@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_flood_core;
 
 import std;
 

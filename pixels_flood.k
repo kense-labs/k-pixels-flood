@@ -1,7 +1,7 @@
 namespace pixels_flood;
 
 import std;
-import .internal.core;
+import .internal.pixels_flood_core;
 
 struct FloodResult {
     ok:           bool = false,
@@ -28,7 +28,7 @@ fn fill_region(grid: const i64[:], seed_x: i64, seed_y: i64, tol: i64) -> FloodR
     if tol < 0 || tol > 255 {
         return FloodResult { ok: false, rc: 3, .. };
     }
-    let cnt = core::bfs_count(grid, seed_x, seed_y, tol);
+    let cnt = pixels_flood_core::bfs_count(grid, seed_x, seed_y, tol);
     return FloodResult {
         ok:           true,
         rc:           0,
