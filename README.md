@@ -1,6 +1,6 @@
 # k-pixels-flood
 
-K1433 · 连通填充 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1433 · 连通填充 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 四连通区域洪水填充(BFS)算子，在 4x4 有界网格按容差扩展连通域并返回填充像素数，拒绝越界种子与负容差。
 
@@ -11,7 +11,7 @@ K1433 · 连通填充 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pixels_flood;`：
 
 ```sh
-k add kense-labs/k-pixels-flood --version "^0.1.0"
+k add kense-labs/k-pixels-flood --version "^0.1.1"
 k lock
 k audit
 ```
