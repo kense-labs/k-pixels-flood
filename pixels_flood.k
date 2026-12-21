@@ -10,7 +10,7 @@ struct FloodResult {
     seed_value:   i64  = 0,
 }
 
-fn flood_diagnostic(rc: i64) -> const u8[:] {
+inline fn flood_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_grid_size"; }
     if rc == 2 { return "seed_out_of_bounds"; }
@@ -18,7 +18,7 @@ fn flood_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn fill_region(grid: const i64[:], seed_x: i64, seed_y: i64, tol: i64) -> FloodResult {
+inline fn fill_region(grid: const i64[:], seed_x: i64, seed_y: i64, tol: i64) -> FloodResult {
     if grid.len != 16 {
         return FloodResult { ok: false, rc: 1, .. };
     }

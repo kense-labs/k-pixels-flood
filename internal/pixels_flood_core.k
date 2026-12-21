@@ -2,38 +2,26 @@ namespace pixels_flood_core;
 
 import std;
 
-fn bfs_count(grid: const i64[:], sx: i64, sy: i64, tol: i64) -> i64 {
-    var vis: i64[16] = [0; 16];
-    var qx:  i64[16] = [0; 16];
-    var qy:  i64[16] = [0; 16];
-    let target = grid[sy * 4 + sx];
-    var head: i64 = 0;
-    var tail: i64 = 0;
-    qx[tail] = sx;
-    qy[tail] = sy;
-    tail += 1;
-    vis[sy * 4 + sx] = 1;
-    var filled: i64 = 0;
-    let dxs: i64[4] = [1, -1, 0, 0];
-    let dys: i64[4] = [0, 0, 1, -1];
-    while head < tail {
-        let cx = qx[head];
-        let cy = qy[head];
-        head += 1;
-        filled += 1;
-        for k in 0..4 {
-            let nx = cx + dxs[k];
-            let ny = cy + dys[k];
-            if nx >= 0 && nx < 4 && ny >= 0 && ny < 4 {
-                let ni = ny * 4 + nx;
-                if vis[ni] == 0 && abs(grid[ni] - target) <= tol {
-                    vis[ni] = 1;
-                    qx[tail] = nx;
-                    qy[tail] = ny;
-                    tail += 1;
-                }
-            }
-        }
+inline fn bfs_count(grid: const i64[:], sx: i64, sy: i64, tol: i64) -> i64 {
+    let sidx = ((sy << 2) + sx) & 15;
+    let target = if sidx < grid.len { grid[sidx] } else { 0 };
+    var valid: i64 = 0;
+    let lo = target - tol;
+    let hi = target + tol;
+    let lim = if grid.len < 16 { grid.len } else { 16 };
+    for idx in 0..lim {
+        let v = grid[idx];
+        valid = valid | (if v >= lo && v <= hi { 1 << idx } else { 0 });
     }
-    return filled;
+    var reach: i64 = 1 << sidx;
+    while true {
+        let next = (reach | ((reach & 30583) << 1) | ((reach & 61166) >> 1) | (reach << 4) | (reach >> 4)) & valid;
+        if next == reach { break; }
+        reach = next;
+    }
+    var x = reach;
+    x = x - ((x >> 1) & 21845);
+    x = (x & 13107) + ((x >> 2) & 13107);
+    x = (x + (x >> 4)) & 3855;
+    return (x + (x >> 8)) & 31;
 }
